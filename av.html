@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação - POO e Construtores | Java</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 40px;
+        }
+
+        .tab-link {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .tab-link:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        .tab-link.active {
+            background: #6a11cb;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            color: #6a11cb;
+            margin-bottom: 15px;
+            border-left: 5px solid #6a11cb;
+            padding-left: 15px;
+            font-size: 1.3rem;
+        }
+
+        .card h3 {
+            color: #4a0e8a;
+            margin: 18px 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .question {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-bottom: 15px;
+            border-left: 4px solid #6a11cb;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #6a11cb;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .question-text code {
+            background: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        .question-type {
+            display: inline-block;
+            background: #6c757d;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 10px;
+            border-radius: 12px;
+            margin-left: 10px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .option input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .option label {
+            font-size: 14px;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin: 5px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(106,17,203,0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #6a11cb;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255,255,255,0.7);
+            font-size: 12px;
+        }
+
+        .print-area {
+            display: none;
+        }
+
+        .open-textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            margin-top: 8px;
+        }
+
+        .open-textarea:focus {
+            border-color: #6a11cb;
+            outline: none;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            .header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .badge {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .question {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .open-textarea {
+                border: 1px solid #999;
+                min-height: 80px;
+            }
+            .btn {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card { padding: 18px; }
+            .header h1 { font-size: 1.4rem; }
+            .options { grid-template-columns: 1fr; }
+            .tab-link { padding: 6px 12px; font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- HEADER -->
+    <div class="header">
+        <h1>📝 Avaliação - POO e Construtores</h1>
+        <p>AV1 e AV2 | Java</p>
+        <div class="badge-group">
+            <span class="badge">📝 10 questões</span>
+            <span class="badge">⏱️ ~40 minutos</span>
+            <span class="badge">🎯 POO | Construtores</span>
+        </div>
+    </div>
+
+    <!-- NAVEGAÇÃO -->
+    <div class="nav-tabs no-print">
+        <button class="tab-link active" data-tab="av1">📄 AV1</button>
+        <button class="tab-link" data-tab="av2">📄 AV2</button>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- AV1 -->
+    <!-- ============================================================ -->
+    <div id="av1" class="tab-content active">
+        <div class="card">
+            <h2>📄 AV1 - Avaliação POO e Construtores</h2>
+
+            <div style="margin-bottom: 15px; padding: 10px; background: #f8f9fa; border-radius: 10px;">
+                <p><strong>📌 Instruções:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Responda todas as questões</li>
+                    <li>As questões 1 e 2 são <strong>Verdadeiro ou Falso</strong> (3 itens cada)</li>
+                    <li>As questões 3 a 6 são <strong>múltipla escolha</strong> (5 alternativas)</li>
+                    <li>As questões 7 a 10 são <strong>abertas</strong></li>
+                    <li>Ao final, clique em <strong>"Salvar PDF"</strong> para imprimir e enviar</li>
+                </ul>
+            </div>
+
+            <!-- Q1: V ou F -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">1</span>
+                    Analise as afirmações sobre Construtores em Java:
+                    <span class="question-type">V ou F (0,4)</span>
+                </div>
+                <div style="margin: 8px 0; padding-left: 10px;">
+                    <div style="display: flex; align-items: center; gap: 15px; padding: 4px 0;">
+                        <span style="font-weight:600; min-width:200px;">I. O construtor deve ter o mesmo nome da classe</span>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av1_q1a" value="V"> V
+                        </label>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av1_q1a" value="F"> F
+                        </label>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px; padding: 4px 0;">
+                        <span style="font-weight:600; min-width:200px;">II. O construtor padrão é criado automaticamente pelo Java</span>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av1_q1b" value="V"> V
+                        </label>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av1_q1b" value="F"> F
+                        </label>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px; padding: 4px 0;">
+                        <span style="font-weight:600; min-width:200px;">III. Construtores podem ser sobrecarregados</span>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av1_q1c" value="V"> V
+                        </label>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av1_q1c" value="F"> F
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2: V ou F -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">2</span>
+                    Analise as afirmações sobre POO:
+                    <span class="question-type">V ou F (0,4)</span>
+                </div>
+                <div style="margin: 8px 0; padding-left: 10px;">
+                    <div style="display: flex; align-items: center; gap: 15px; padding: 4px 0;">
+                        <span style="font-weight:600; min-width:200px;">I. Encapsulamento protege os dados internos da classe</span>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av1_q2a" value="V"> V
+                        </label>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av1_q2a" value="F"> F
+                        </label>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px; padding: 4px 0;">
+                        <span style="font-weight:600; min-width:200px;">II. Herança permite compartilhar atributos entre classes</span>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av1_q2b" value="V"> V
+                        </label>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av1_q2b" value="F"> F
+                        </label>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px; padding: 4px 0;">
+                        <span style="font-weight:600; min-width:200px;">III. Polimorfismo permite usar a mesma palavra para diferentes significados</span>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av1_q2c" value="V"> V
+                        </label>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av1_q2c" value="F"> F
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3: Múltipla escolha -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">3</span>
+                    O que é um construtor em Java?
+                    <span class="question-type">MÚLTIPLA ESCOLHA (0,35)</span>
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="av1_q3" value="A"><label>Um método que destrói objetos</label></div>
+                    <div class="option"><input type="radio" name="av1_q3" value="B"><label>Um método especial para inicializar objetos</label></div>
+                    <div class="option"><input type="radio" name="av1_q3" value="C"><label>Um tipo de variável</label></div>
+                    <div class="option"><input type="radio" name="av1_q3" value="D"><label>Um modificador de acesso</label></div>
+                    <div class="option"><input type="radio" name="av1_q3" value="E"><label>Um pacote Java</label></div>
+                </div>
+            </div>
+
+            <!-- Q4: Múltipla escolha -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">4</span>
+                    Qual é a função da palavra-chave `this` em um construtor?
+                    <span class="question-type">MÚLTIPLA ESCOLHA (0,35)</span>
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="av1_q4" value="A"><label>Chamar o construtor da superclasse</label></div>
+                    <div class="option"><input type="radio" name="av1_q4" value="B"><label>Referenciar o próprio objeto</label></div>
+                    <div class="option"><input type="radio" name="av1_q4" value="C"><label>Criar um novo objeto</label></div>
+                    <div class="option"><input type="radio" name="av1_q4" value="D"><label>Destruir o objeto</label></div>
+                    <div class="option"><input type="radio" name="av1_q4" value="E"><label>Definir a classe como final</label></div>
+                </div>
+            </div>
+
+            <!-- Q5: Múltipla escolha -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">5</span>
+                    Qual modificador de acesso torna um atributo acessível apenas dentro da própria classe?
+                    <span class="question-type">MÚLTIPLA ESCOLHA (0,35)</span>
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="av1_q5" value="A"><label>public</label></div>
+                    <div class="option"><input type="radio" name="av1_q5" value="B"><label>private</label></div>
+                    <div class="option"><input type="radio" name="av1_q5" value="C"><label>protected</label></div>
+                    <div class="option"><input type="radio" name="av1_q5" value="D"><label>static</label></div>
+                    <div class="option"><input type="radio" name="av1_q5" value="E"><label>final</label></div>
+                </div>
+            </div>
+
+            <!-- Q6: Múltipla escolha -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">6</span>
+                    Qual a vantagem de usar `this()` entre construtores?
+                    <span class="question-type">MÚLTIPLA ESCOLHA (0,35)</span>
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="av1_q6" value="A"><label>Criar mais objetos</label></div>
+                    <div class="option"><input type="radio" name="av1_q6" value="B"><label>Reutilizar código e evitar repetição</label></div>
+                    <div class="option"><input type="radio" name="av1_q6" value="C"><label>Aumentar a velocidade do programa</label></div>
+                    <div class="option"><input type="radio" name="av1_q6" value="D"><label>Permitir herança</label></div>
+                    <div class="option"><input type="radio" name="av1_q6" value="E"><label>Definir a classe como abstrata</label></div>
+                </div>
+            </div>
+
+            <!-- Q7: Aberta -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">7</span>
+                    Explique a diferença entre construtor padrão e construtor parametrizado. Dê exemplos.
+                    <span class="question-type">ABERTA (0,45)</span>
+                </div>
+                <textarea class="open-textarea" id="av1_q7" placeholder="Digite sua resposta aqui..."></textarea>
+            </div>
+
+            <!-- Q8: Aberta -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">8</span>
+                    Explique o que é sobrecarga de construtores e como ela é implementada em Java.
+                    <span class="question-type">ABERTA (0,45)</span>
+                </div>
+                <textarea class="open-textarea" id="av1_q8" placeholder="Digite sua resposta aqui..."></textarea>
+            </div>
+
+            <!-- Q9: Aberta -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">9</span>
+                    Qual a função do `this()` em Java? Por que ele é útil no desenvolvimento de classes?
+                    <span class="question-type">ABERTA (0,45)</span>
+                </div>
+                <textarea class="open-textarea" id="av1_q9" placeholder="Digite sua resposta aqui..."></textarea>
+            </div>
+
+            <!-- Q10: Aberta -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">10</span>
+                    Explique a relação entre encapsulamento, getters e setters. Como eles protegem os dados?
+                    <span class="question-type">ABERTA (0,45)</span>
+                </div>
+                <textarea class="open-textarea" id="av1_q10" placeholder="Digite sua resposta aqui..."></textarea>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;" class="no-print">
+                <button class="btn btn-success" onclick="salvarPDF('AV1')">🖨️ Salvar PDF</button>
+                <button class="btn btn-secondary" onclick="limparRespostas('av1')">🔄 Limpar Respostas</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- AV2 -->
+    <!-- ============================================================ -->
+    <div id="av2" class="tab-content">
+        <div class="card">
+            <h2>📄 AV2 - Avaliação POO e Construtores</h2>
+
+            <div style="margin-bottom: 15px; padding: 10px; background: #f8f9fa; border-radius: 10px;">
+                <p><strong>📌 Instruções:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Responda todas as questões</li>
+                    <li>As questões 1 e 2 são <strong>Verdadeiro ou Falso</strong> (3 itens cada)</li>
+                    <li>As questões 3 a 6 são <strong>múltipla escolha</strong> (5 alternativas)</li>
+                    <li>As questões 7 a 10 são <strong>abertas</strong></li>
+                    <li>Ao final, clique em <strong>"Salvar PDF"</strong> para imprimir e enviar</li>
+                </ul>
+            </div>
+
+            <!-- Q1: V ou F -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">1</span>
+                    Analise as afirmações sobre Construtores em Java:
+                    <span class="question-type">V ou F (0,4)</span>
+                </div>
+                <div style="margin: 8px 0; padding-left: 10px;">
+                    <div style="display: flex; align-items: center; gap: 15px; padding: 4px 0;">
+                        <span style="font-weight:600; min-width:200px;">I. Construtores não podem receber parâmetros</span>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av2_q1a" value="V"> V
+                        </label>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av2_q1a" value="F"> F
+                        </label>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px; padding: 4px 0;">
+                        <span style="font-weight:600; min-width:200px;">II. O construtor é chamado quando usamos o operador `new`</span>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av2_q1b" value="V"> V
+                        </label>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av2_q1b" value="F"> F
+                        </label>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px; padding: 4px 0;">
+                        <span style="font-weight:600; min-width:200px;">III. `this()` deve ser a primeira instrução de um construtor</span>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av2_q1c" value="V"> V
+                        </label>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av2_q1c" value="F"> F
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2: V ou F -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">2</span>
+                    Analise as afirmações sobre POO:
+                    <span class="question-type">V ou F (0,4)</span>
+                </div>
+                <div style="margin: 8px 0; padding-left: 10px;">
+                    <div style="display: flex; align-items: center; gap: 15px; padding: 4px 0;">
+                        <span style="font-weight:600; min-width:200px;">I. Uma classe é um molde para criar objetos</span>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av2_q2a" value="V"> V
+                        </label>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av2_q2a" value="F"> F
+                        </label>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px; padding: 4px 0;">
+                        <span style="font-weight:600; min-width:200px;">II. Abstração significa usar coisas complexas para representar o simples</span>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av2_q2b" value="V"> V
+                        </label>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av2_q2b" value="F"> F
+                        </label>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px; padding: 4px 0;">
+                        <span style="font-weight:600; min-width:200px;">III. Atributos são as características de um objeto</span>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av2_q2c" value="V"> V
+                        </label>
+                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="radio" name="av2_q2c" value="F"> F
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3: Múltipla escolha -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">3</span>
+                    Qual é a principal função de um construtor?
+                    <span class="question-type">MÚLTIPLA ESCOLHA (0,35)</span>
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="av2_q3" value="A"><label>Destruir objetos</label></div>
+                    <div class="option"><input type="radio" name="av2_q3" value="B"><label>Inicializar atributos do objeto</label></div>
+                    <div class="option"><input type="radio" name="av2_q3" value="C"><label>Importar pacotes</label></div>
+                    <div class="option"><input type="radio" name="av2_q3" value="D"><label>Declarar variáveis estáticas</label></div>
+                    <div class="option"><input type="radio" name="av2_q3" value="E"><label>Definir a classe como final</label></div>
+                </div>
+            </div>
+
+            <!-- Q4: Múltipla escolha -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">4</span>
+                    O que significa sobrecarga de construtores?
+                    <span class="question-type">MÚLTIPLA ESCOLHA (0,35)</span>
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="av2_q4" value="A"><label>Vários construtores com mesmo nome e parâmetros diferentes</label></div>
+                    <div class="option"><input type="radio" name="av2_q4" value="B"><label>Vários construtores com nomes diferentes</label></div>
+                    <div class="option"><input type="radio" name="av2_q4" value="C"><label>Um único construtor com muitos parâmetros</label></div>
+                    <div class="option"><input type="radio" name="av2_q4" value="D"><label>Construtores que não têm parâmetros</label></div>
+                    <div class="option"><input type="radio" name="av2_q4" value="E"><label>Construtores privados</label></div>
+                </div>
+            </div>
+
+            <!-- Q5: Múltipla escolha -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">5</span>
+                    Qual modificador de acesso permite acesso de qualquer lugar?
+                    <span class="question-type">MÚLTIPLA ESCOLHA (0,35)</span>
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="av2_q5" value="A"><label>private</label></div>
+                    <div class="option"><input type="radio" name="av2_q5" value="B"><label>protected</label></div>
+                    <div class="option"><input type="radio" name="av2_q5" value="C"><label>public</label></div>
+                    <div class="option"><input type="radio" name="av2_q5" value="D"><label>static</label></div>
+                    <div class="option"><input type="radio" name="av2_q5" value="E"><label>default</label></div>
+                </div>
+            </div>
+
+            <!-- Q6: Múltipla escolha -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">6</span>
+                    Qual a vantagem do encapsulamento?
+                    <span class="question-type">MÚLTIPLA ESCOLHA (0,35)</span>
+                </div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="av2_q6" value="A"><label>Código mais rápido</label></div>
+                    <div class="option"><input type="radio" name="av2_q6" value="B"><label>Proteção dos dados</label></div>
+                    <div class="option"><input type="radio" name="av2_q6" value="C"><label>Menos código</label></div>
+                    <div class="option"><input type="radio" name="av2_q6" value="D"><label>Mais variáveis</label></div>
+                    <div class="option"><input type="radio" name="av2_q6" value="E"><label>Herança múltipla</label></div>
+                </div>
+            </div>
+
+            <!-- Q7: Aberta -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">7</span>
+                Explique a diferença entre classe e objeto. Dê um exemplo prático.
+                    <span class="question-type">ABERTA (0,45)</span>
+                </div>
+                <textarea class="open-textarea" id="av2_q7" placeholder="Digite sua resposta aqui..."></textarea>
+            </div>
+
+            <!-- Q8: Aberta -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">8</span>
+                    Explique os 4 pilares da POO: Abstração, Encapsulamento, Herança e Polimorfismo.
+                    <span class="question-type">ABERTA (0,45)</span>
+                </div>
+                <textarea class="open-textarea" id="av2_q8" placeholder="Digite sua resposta aqui..."></textarea>
+            </div>
+
+            <!-- Q9: Aberta -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">9</span>
+                    Qual a importância dos getters e setters no encapsulamento em Java?
+                    <span class="question-type">ABERTA (0,45)</span>
+                </div>
+                <textarea class="open-textarea" id="av2_q9" placeholder="Digite sua resposta aqui..."></textarea>
+            </div>
+
+            <!-- Q10: Aberta -->
+            <div class="question">
+                <div class="question-text">
+                    <span class="question-number">10</span>
+                    Explique como a sobrecarga de construtores facilita a criação de objetos em Java.
+                    <span class="question-type">ABERTA (0,45)</span>
+                </div>
+                <textarea class="open-textarea" id="av2_q10" placeholder="Digite sua resposta aqui..."></textarea>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;" class="no-print">
+                <button class="btn btn-success" onclick="salvarPDF('AV2')">🖨️ Salvar PDF</button>
+                <button class="btn btn-secondary" onclick="limparRespostas('av2')">🔄 Limpar Respostas</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer no-print">
+        <p>📚 TEMA 07 e 08 - POO e Construtores | Avaliação</p>
+        <p>🎯 Responda todas as questões e salve em PDF para entrega!</p>
+    </div>
+</div>
+
+<button class="btn-top no-print" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Topo</button>
+
+<script>
+    // ============================================================
+    // SISTEMA DE ABAS
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabLinks = document.querySelectorAll('.tab-link');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+
+                tabLinks.forEach(l => l.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+
+                this.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+    });
+
+    // ============================================================
+    // SALVAR PDF
+    // ============================================================
+    function salvarPDF(versao) {
+        // Remover classes de navegação para impressão
+        document.querySelector('.nav-tabs').style.display = 'none';
+        document.querySelector('.btn-top').style.display = 'none';
+
+        // Ocultar botões da avaliação atual
+        const botoes = document.querySelector(`#${versao.toLowerCase()}`).querySelectorAll('.btn');
+        botoes.forEach(btn => btn.style.display = 'none');
+
+        window.print();
+
+        // Restaurar após impressão
+        setTimeout(() => {
+            document.querySelector('.nav-tabs').style.display = 'flex';
+            document.querySelector('.btn-top').style.display = 'block';
+            botoes.forEach(btn => btn.style.display = 'inline-block');
+        }, 1000);
+    }
+
+    // ============================================================
+    // LIMPAR RESPOSTAS
+    // ============================================================
+    function limparRespostas(versao) {
+        const container = document.getElementById(versao);
+
+        // Limpar radios
+        const radios = container.querySelectorAll('input[type="radio"]');
+        radios.forEach(radio => radio.checked = false);
+
+        // Limpar textareas
+        const textareas = container.querySelectorAll('.open-textarea');
+        textareas.forEach(textarea => textarea.value = '');
+    }
+</script>
+</body>
+</html>
